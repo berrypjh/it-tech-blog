@@ -3,7 +3,7 @@ import { expect, type Locator, type Page, test } from '@playwright/test';
 import { tabKey } from './keys';
 
 /**
- * 20장 다섯 페이지(20.1~20.5) 검사. 21장이 아직 없어 20.5가 종점이다.
+ * 20장 다섯 페이지(20.1~20.5) 검사. 20.5는 21.1로 이어진다.
  * 기대값은 화면 코드에서 가져오지 않고 이 파일에 따로 적는다.
  * 이 검사는 DOM의 이름 · 상태 · 초점만 본다. 대비 · 가림 · 강제 색 · 보조기술의 결과는 증명하지 않는다.
  */
@@ -81,6 +81,19 @@ const url = (id: string) => `/accessibility/${id}`;
 const nextNav = { ko: '다음 페이지', en: 'Next page' };
 const menu = { ko: '메뉴', en: 'Menu' };
 const exercise = { ko: '실습', en: 'Exercise' };
+/** 20.5 다음 페이지. 21장의 나머지는 chapter-21.spec.ts가 본다. */
+const after = {
+  id: 'report-reproduction',
+  ko: {
+    label: '21.1 제보를 최소 재현으로',
+    h1: '사용자 제보를 최소 재현과 기대 · 실제 동작으로 바꾸기',
+  },
+  en: {
+    label: '21.1 From report to reproduction',
+    h1: 'Turning a user report into a minimal reproduction with expected and actual behavior',
+  },
+};
+
 const escaped = (text: string) => new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
 
 /** 설정과 같은 경로(쿠키)로 언어를 정한다. 서버는 이 쿠키로 locale을 읽는다. */
@@ -96,13 +109,14 @@ const duplicateIds = (page: Page) =>
   ) as Promise<number>;
 
 for (const locale of ['ko', 'en'] as const) {
-  test(`${locale}: 20.1 to 20.5 next links have the right name, href, and destination, and 20.5 is the end point`, async ({
+  test(`${locale}: 20.1 to 20.5 next links have the right name, href, and destination, and 20.5 leads to 21.1`, async ({
     page,
   }) => {
     test.slow();
     await useLocale(page, locale);
-    for (const [i, entry] of pages.slice(0, -1).entries()) {
-      const target = pages[i + 1];
+    const chain = [...pages, after];
+    for (const [i, entry] of pages.entries()) {
+      const target = chain[i + 1];
       await page.goto(url(entry.id));
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(entry[locale].h1);
       const next = page.getByRole('navigation', { name: nextNav[locale] }).getByRole('link');
@@ -112,11 +126,9 @@ for (const locale of ['ko', 'en'] as const) {
       await expect(page).toHaveURL(new RegExp(`${url(target.id)}$`));
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(target[locale].h1);
     }
-    // 21장은 공개하지 않는다. 20.5에서 링크가 끝난다.
-    await expect(page.getByRole('navigation', { name: nextNav[locale] })).toHaveCount(0);
   });
 
-  test(`${locale}: the menu lists five chapter 20 pages and no chapter 21, and each title, eyebrow, and exercise count matches`, async ({
+  test(`${locale}: the menu lists five chapter 20 pages and links to 21.1, and each title, eyebrow, and exercise count matches`, async ({
     page,
   }) => {
     test.slow();
@@ -135,7 +147,9 @@ for (const locale of ['ko', 'en'] as const) {
       const nav = page.getByRole('navigation', { name: menu[locale] });
       await expect(nav.getByRole('link', { name: /^20\./ })).toHaveCount(pages.length);
       await expect(nav.getByRole('link', { name: /^19\./ })).toHaveCount(6);
-      await expect(nav.getByRole('link', { name: /^21\./ })).toHaveCount(0);
+      await expect(
+        nav.getByRole('link', { name: after[locale].label, exact: true }),
+      ).toHaveAttribute('href', url(after.id));
       await expect(
         nav.getByRole('link', { name: entry[locale].label, exact: true }),
       ).toHaveAttribute('aria-current', 'page');
