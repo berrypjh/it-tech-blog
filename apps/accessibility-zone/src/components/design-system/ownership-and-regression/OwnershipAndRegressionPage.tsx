@@ -2,6 +2,8 @@ import type { Locale } from '@it-tech-blog/preferences';
 import { DocLayout, type DocReference } from '@it-tech-blog/ui';
 import { ReferencesSection, SummarySection } from '@it-tech-blog/ui';
 
+import { NextPage } from '@/components/shared/PageLink';
+
 import { SOURCES } from '../shared/sources';
 
 import { FlowSection } from './sections/FlowSection';
@@ -35,7 +37,6 @@ const references: DocReference[] = [
   SOURCES.apgReadMe,
 ];
 
-/** 21장이 아직 없어 다음 페이지 링크가 없다. */
 export const OwnershipAndRegressionPage = ({ locale }: { locale: Locale }) => {
   const toc = getToc(locale);
 
@@ -47,6 +48,7 @@ export const OwnershipAndRegressionPage = ({ locale }: { locale: Locale }) => {
       <TaskSection locale={locale} />
       <SummarySection item={toc.summary} points={points[locale]} />
       <ReferencesSection item={toc.references} locale={locale} references={references} />
+      <NextPage locale={locale} id="report-reproduction" />
     </DocLayout>
   );
 };

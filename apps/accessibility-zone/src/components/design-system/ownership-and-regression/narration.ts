@@ -96,8 +96,9 @@ export const narration: NarrationScript = {
       },
       {
         text: '처음 질문에 답하면, 쓰는 화면에서 다시 확인합니다. 이 페이지는 여기까지예요.',
-        pause: 'section',
+        pause: 'short',
       },
+      { text: '다음은 제보입니다. 제보 한 줄로 고칠 곳을 알 수 있을까요?', pause: 'section' },
     ],
   },
 };

@@ -275,6 +275,34 @@ export const navData: Record<'ko' | 'en', NavGroup[]> = {
         { id: 'ownership-and-regression', label: '20.5 책임과 변경 회귀', type: 'link' },
       ],
     },
+    {
+      title: '재현과 감사',
+      items: [
+        { id: 'report-reproduction', label: '21.1 제보를 최소 재현으로', type: 'link' },
+        { id: 'cause-layers', label: '21.2 원인 계층 찾기', type: 'link' },
+        { id: 'audit-scope-and-sample', label: '21.3 감사 범위와 표본', type: 'link' },
+        { id: 'wcag-kwcag-records', label: '21.4 기준별 판정 기록', type: 'link' },
+        { id: 'remediation-priority', label: '21.5 개선 순서 정하기', type: 'link' },
+        {
+          id: 'retest-and-platform-reports',
+          label: '21.6 재검증 보고와 플랫폼 제보',
+          type: 'link',
+        },
+      ],
+    },
+    {
+      title: '참여와 운영',
+      items: [
+        { id: 'participant-evaluation', label: '22.1 당사자와 과업 평가', type: 'link' },
+        { id: 'definition-of-done', label: '22.2 완료 기준과 담당자', type: 'link' },
+        { id: 'procurement-and-claims', label: '22.3 외부 서비스와 주장 검토', type: 'link' },
+        {
+          id: 'feedback-and-change-management',
+          label: '22.4 제보 이력과 변경 관리',
+          type: 'link',
+        },
+      ],
+    },
   ],
   en: [
     {
@@ -577,6 +605,46 @@ export const navData: Record<'ko' | 'en', NavGroup[]> = {
         {
           id: 'ownership-and-regression',
           label: '20.5 Ownership and change regression',
+          type: 'link',
+        },
+      ],
+    },
+    {
+      title: 'Reproduction and Audits',
+      items: [
+        { id: 'report-reproduction', label: '21.1 From report to reproduction', type: 'link' },
+        { id: 'cause-layers', label: '21.2 Finding the cause layer', type: 'link' },
+        { id: 'audit-scope-and-sample', label: '21.3 Audit scope and sample', type: 'link' },
+        { id: 'wcag-kwcag-records', label: '21.4 Verdict records per standard', type: 'link' },
+        { id: 'remediation-priority', label: '21.5 Ordering fixes', type: 'link' },
+        {
+          id: 'retest-and-platform-reports',
+          label: '21.6 Retest reports and platform reports',
+          type: 'link',
+        },
+      ],
+    },
+    {
+      title: 'Participation and Operations',
+      items: [
+        {
+          id: 'participant-evaluation',
+          label: '22.1 Evaluating tasks with users',
+          type: 'link',
+        },
+        {
+          id: 'definition-of-done',
+          label: '22.2 Completion criteria and owners',
+          type: 'link',
+        },
+        {
+          id: 'procurement-and-claims',
+          label: '22.3 External services and claims',
+          type: 'link',
+        },
+        {
+          id: 'feedback-and-change-management',
+          label: '22.4 Report history and change management',
           type: 'link',
         },
       ],
