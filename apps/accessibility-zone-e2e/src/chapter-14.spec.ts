@@ -3,7 +3,7 @@ import { expect, type Locator, type Page, test } from '@playwright/test';
 import { tabKey } from './keys';
 
 /**
- * 14장 여덟 페이지(14.1~14.8) 검사. 14.8이 장의 종점이다.
+ * 14장 여덟 페이지(14.1~14.8) 검사. 14.8은 15.1로 이어지고, 15장 자체는 chapter-15.spec.ts가 본다.
  * 기대값은 화면 코드에서 가져오지 않고 이 파일에 따로 적는다.
  * 한글은 fill과 키 입력으로 넣는다. 실제 한글 입력기의 조합은 이 검사가 증명하지 않는다.
  */
@@ -100,6 +100,19 @@ const pages: Entry[] = [
   },
 ];
 
+/** 14.8의 다음 페이지. 15장의 첫 페이지다. */
+const afterChapter: Entry = {
+  id: 'mobile-test-scope',
+  ko: {
+    label: '15.1 반응형 · 모바일 웹 · 네이티브',
+    h1: '반응형 웹 · 모바일 웹 · 네이티브 앱의 검증 범위 구분하기',
+  },
+  en: {
+    label: '15.1 Responsive, mobile web, native',
+    h1: 'Telling apart what responsive web, mobile web, and native app checks cover',
+  },
+};
+
 const url = (id: string) => `/accessibility/${id}`;
 const nextNav = { ko: '다음 페이지', en: 'Next page' };
 const menu = { ko: '메뉴', en: 'Menu' };
@@ -122,13 +135,14 @@ const press = async (page: Page, target: Locator, key: string) => {
 };
 
 for (const locale of ['ko', 'en'] as const) {
-  test(`${locale}: 14.1 to 14.8 next links have the right name, href, and destination, and 14.8 is the end point`, async ({
+  test(`${locale}: 14.1 to 14.8 next links have the right name, href, and destination, and 14.8 continues to 15.1`, async ({
     page,
   }) => {
     test.slow();
     await useLocale(page, locale);
-    for (const [i, entry] of pages.slice(0, -1).entries()) {
-      const target = pages[i + 1];
+    const chain = [...pages, afterChapter];
+    for (const [i, entry] of pages.entries()) {
+      const target = chain[i + 1];
       await page.goto(url(entry.id));
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(entry[locale].h1);
       const next = page.getByRole('navigation', { name: nextNav[locale] }).getByRole('link');
@@ -138,7 +152,6 @@ for (const locale of ['ko', 'en'] as const) {
       await expect(page).toHaveURL(new RegExp(`${url(target.id)}$`));
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(target[locale].h1);
     }
-    await expect(page.getByRole('navigation', { name: nextNav[locale] })).toHaveCount(0);
   });
 
   test(`${locale}: the menu lists the chapter 14 pages, marks the current one, and title and lang match`, async ({
@@ -1107,13 +1120,20 @@ test('14.8 the feed moves by article, releases busy on failure, cancel, and succ
   await expect(skip).toHaveAttribute('href', `#${await after.getAttribute('id')}`);
 });
 
-test('14.8 is the end point: no next-page navigation, while the in-body next-article and load-more buttons exist', async ({
+test('14.8 keeps the in-body next-article and load-more buttons apart from the one next-page link to 15.1', async ({
   page,
 }) => {
   await page.goto(url('virtualized-lists'));
-  await expect(page.getByRole('navigation', { name: nextNav.ko })).toHaveCount(0);
+  // 본문의 두 버튼은 문서 사이를 옮기지 않는다. 다음 페이지 링크를 누르기 전에 따로 있는지 본다.
   await expect(button(page, '다음 글')).toHaveCount(1);
   await expect(button(page, '글 더 보기')).toHaveCount(1);
+  const next = page.getByRole('navigation', { name: nextNav.ko }).getByRole('link');
+  await expect(next).toHaveCount(1);
+  await expect(next).toHaveAccessibleName(escaped(afterChapter.ko.label));
+  await expect(next).toHaveAttribute('href', url(afterChapter.id));
+  await next.click();
+  await expect(page).toHaveURL(new RegExp(`${url(afterChapter.id)}$`));
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(afterChapter.ko.h1);
 });
 
 test('14.8 final task: a late answer is ignored, S17 goes 12 → cancel 12 → 15, sorting takes it out of the rendered range, and finding again reaches it', async ({
