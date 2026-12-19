@@ -3,7 +3,7 @@ import { expect, type Locator, type Page, test } from '@playwright/test';
 import { tabKey } from './keys';
 
 /**
- * 12장 아홉 페이지(12.1~12.9) 검사. 12.9가 종점이고 13장으로 가는 링크는 없다.
+ * 12장 아홉 페이지(12.1~12.9) 검사. 12.9는 13.1로 이어지고, 13장 자체는 chapter-13.spec.ts가 본다.
  * 기대값은 화면 코드에서 가져오지 않고 이 파일에 따로 적는다.
  */
 type Entry = { id: string; ko: { label: string; h1: string }; en: { label: string; h1: string } };
@@ -110,6 +110,19 @@ const pages: Entry[] = [
   },
 ];
 
+/** 12.9의 다음 페이지. 12장의 끝이 13.1로 이어지는지만 확인한다. */
+const afterChapter: Entry = {
+  id: 'choosing-overlays',
+  ko: {
+    label: '13.1 Dialog · Popover · Tooltip 고르기',
+    h1: 'Modal · Non-modal Dialog · Popover · Tooltip 선택하기',
+  },
+  en: {
+    label: '13.1 Choosing dialog, popover, tooltip',
+    h1: 'Choosing among modal and non-modal dialogs, popovers, and tooltips',
+  },
+};
+
 const url = (id: string) => `/accessibility/${id}`;
 const nextNav = { ko: '다음 페이지', en: 'Next page' };
 const menu = { ko: '메뉴', en: 'Menu' };
@@ -130,7 +143,7 @@ const press = async (page: Page, target: Locator, key: string) => {
 };
 
 for (const locale of ['ko', 'en'] as const) {
-  test(`${locale}: 12.1 to 12.9 next links have the right name, href, and destination, and 12.9 is the end point`, async ({
+  test(`${locale}: 12.1 to 12.9 next links have the right name, href, and destination, and 12.9 continues to 13.1`, async ({
     page,
   }) => {
     test.slow();
@@ -146,7 +159,12 @@ for (const locale of ['ko', 'en'] as const) {
       await expect(page).toHaveURL(new RegExp(`${url(target.id)}$`));
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(target[locale].h1);
     }
-    await expect(page.getByRole('navigation', { name: nextNav[locale] })).toHaveCount(0);
+    const next = page.getByRole('navigation', { name: nextNav[locale] }).getByRole('link');
+    await expect(next).toHaveAccessibleName(escaped(afterChapter[locale].label));
+    await expect(next).toHaveAttribute('href', url(afterChapter.id));
+    await next.click();
+    await expect(page).toHaveURL(new RegExp(`${url(afterChapter.id)}$`));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(afterChapter[locale].h1);
   });
 
   test(`${locale}: the menu lists the nine chapter 12 pages, marks the current one, and title and lang match`, async ({
