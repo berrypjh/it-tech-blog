@@ -199,6 +199,33 @@ export const navData: Record<'ko' | 'en', NavGroup[]> = {
         { id: 'virtualized-lists', label: '14.8 가상화 · 무한 스크롤 · Feed', type: 'link' },
       ],
     },
+    {
+      title: '모바일과 다양한 입력',
+      items: [
+        { id: 'mobile-test-scope', label: '15.1 반응형 · 모바일 웹 · 네이티브', type: 'link' },
+        { id: 'target-size-and-cancel', label: '15.2 터치 목표와 포인터 취소', type: 'link' },
+        { id: 'gesture-alternatives', label: '15.3 드래그 · 제스처의 대안', type: 'link' },
+        {
+          id: 'orientation-motion-keyboard',
+          label: '15.4 방향 · 동작 · 확대 · 가상 키보드',
+          type: 'link',
+        },
+        { id: 'input-switching', label: '15.5 입력 방식 전환', type: 'link' },
+      ],
+    },
+    {
+      title: 'React · Next.js 렌더링과 이동',
+      items: [
+        { id: 'jsx-dom-contract', label: '16.1 JSX · props와 최종 DOM', type: 'link' },
+        { id: 'stable-ids', label: '16.2 안정적인 ID와 관계', type: 'link' },
+        { id: 'focus-lifetime', label: '16.3 key · ref · Effect와 포커스 수명', type: 'link' },
+        { id: 'portal-overlays', label: '16.4 Portal과 오버레이', type: 'link' },
+        { id: 'route-transitions', label: '16.5 경로 전환의 제목 · 포커스', type: 'link' },
+        { id: 'router-defaults', label: '16.6 Next.js 라우터의 기본 동작', type: 'link' },
+        { id: 'streaming-states', label: '16.7 Hydration · Streaming 중간 상태', type: 'link' },
+        { id: 'optimistic-recovery', label: '16.8 낙관적 갱신과 실패 복구', type: 'link' },
+      ],
+    },
   ],
   en: [
     {
@@ -407,6 +434,37 @@ export const navData: Record<'ko' | 'en', NavGroup[]> = {
           label: '14.8 Virtualization, infinite scroll, feed',
           type: 'link',
         },
+      ],
+    },
+    {
+      title: 'Mobile and Input Methods',
+      items: [
+        { id: 'mobile-test-scope', label: '15.1 Responsive, mobile web, native', type: 'link' },
+        {
+          id: 'target-size-and-cancel',
+          label: '15.2 Target size and pointer cancel',
+          type: 'link',
+        },
+        { id: 'gesture-alternatives', label: '15.3 Drag and gesture alternatives', type: 'link' },
+        {
+          id: 'orientation-motion-keyboard',
+          label: '15.4 Orientation, motion, zoom, keyboard',
+          type: 'link',
+        },
+        { id: 'input-switching', label: '15.5 Switching input methods', type: 'link' },
+      ],
+    },
+    {
+      title: 'React and Next.js Rendering',
+      items: [
+        { id: 'jsx-dom-contract', label: '16.1 JSX, props, and the final DOM', type: 'link' },
+        { id: 'stable-ids', label: '16.2 Stable IDs and relationships', type: 'link' },
+        { id: 'focus-lifetime', label: '16.3 key, ref, Effect, and focus lifetime', type: 'link' },
+        { id: 'portal-overlays', label: '16.4 Portals and overlays', type: 'link' },
+        { id: 'route-transitions', label: '16.5 Route transitions and focus', type: 'link' },
+        { id: 'router-defaults', label: '16.6 Next.js router defaults', type: 'link' },
+        { id: 'streaming-states', label: '16.7 Hydration and streaming states', type: 'link' },
+        { id: 'optimistic-recovery', label: '16.8 Optimistic updates and recovery', type: 'link' },
       ],
     },
   ],
