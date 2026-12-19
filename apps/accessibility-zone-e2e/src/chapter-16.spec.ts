@@ -3,7 +3,7 @@ import { expect, type Locator, type Page, test } from '@playwright/test';
 import { tabKey } from './keys';
 
 /**
- * 16장 여덟 페이지(16.1~16.8) 검사. 16.8이 문서의 종점이다.
+ * 16장 여덟 페이지(16.1~16.8) 검사. 16.8의 다음 페이지는 17.1이다.
  * 이동은 Next Link를 눌러 일으키고, 이동 뒤의 초점 · 스크롤처럼 엔진마다 다를 수 있는 값은 단언하지 않고 관찰로 남긴다.
  * 기대값은 화면 코드에서 가져오지 않고 이 파일에 따로 적는다. useId가 만든 id의 글자는 검사하지 않고,
  * 라벨이 가리키는 입력과 참조가 닿는 요소로 확인한다. 화면 낭독기의 발화는 이 검사가 증명하지 않는다.
@@ -101,6 +101,19 @@ const pages: Entry[] = [
   },
 ];
 
+/** 16.8의 다음 페이지. 17장의 첫 페이지다. */
+const afterChapter: Entry = {
+  id: 'shadow-dom-boundaries',
+  ko: {
+    label: '17.1 Shadow DOM의 이름 · 포커스 경계',
+    h1: 'Web Components · Shadow DOM의 이름 · 관계 · 포커스 경계',
+  },
+  en: {
+    label: '17.1 Shadow DOM names and focus',
+    h1: 'Names, relationships, and focus boundaries in Web Components and Shadow DOM',
+  },
+};
+
 const url = (id: string) => `/accessibility/${id}`;
 const nextNav = { ko: '다음 페이지', en: 'Next page' };
 const menu = { ko: '메뉴', en: 'Menu' };
@@ -135,13 +148,14 @@ const brokenRelations = (page: Page) =>
   ) as Promise<{ duplicates: number; orphans: number }>;
 
 for (const locale of ['ko', 'en'] as const) {
-  test(`${locale}: 16.1 to 16.8 next links have the right name, href, and destination, and 16.8 is the end point`, async ({
+  test(`${locale}: 16.1 to 16.8 next links have the right name, href, and destination, and 16.8 leads to 17.1`, async ({
     page,
   }) => {
     test.slow();
     await useLocale(page, locale);
-    for (const [i, entry] of pages.slice(0, -1).entries()) {
-      const target = pages[i + 1];
+    const chain = [...pages, afterChapter];
+    for (const [i, entry] of pages.entries()) {
+      const target = chain[i + 1];
       await page.goto(url(entry.id));
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(entry[locale].h1);
       const next = page.getByRole('navigation', { name: nextNav[locale] }).getByRole('link');
@@ -151,7 +165,6 @@ for (const locale of ['ko', 'en'] as const) {
       await expect(page).toHaveURL(new RegExp(`${url(target.id)}$`));
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(target[locale].h1);
     }
-    await expect(page.getByRole('navigation', { name: nextNav[locale] })).toHaveCount(0);
   });
 
   test(`${locale}: the menu lists the eight chapter 16 pages, marks the current one, and title and lang match`, async ({
@@ -786,10 +799,16 @@ test('16.4 the comparison table and the not-checked list for real assistive tech
   await expect(manual.getByRole('cell', { name: '미확인', exact: true })).toHaveCount(8);
 });
 
-test('16.8 is the end point: no next-page navigation', async ({ page }) => {
+test('16.8 has one next-page link, and it leads to 17.1', async ({ page }) => {
   await page.goto(url('optimistic-recovery'));
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(pages[7].ko.h1);
-  await expect(page.getByRole('navigation', { name: nextNav.ko })).toHaveCount(0);
+  const next = page.getByRole('navigation', { name: nextNav.ko }).getByRole('link');
+  await expect(next).toHaveCount(1);
+  await expect(next).toHaveAccessibleName(escaped(afterChapter.ko.label));
+  await expect(next).toHaveAttribute('href', url(afterChapter.id));
+  await next.click();
+  await expect(page).toHaveURL(new RegExp(`${url(afterChapter.id)}$`));
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(afterChapter.ko.h1);
 });
 
 /** 엔진마다 다를 수 있는 값을 결과에 남긴다. 단언이 아니라 관찰 기록이다. */
