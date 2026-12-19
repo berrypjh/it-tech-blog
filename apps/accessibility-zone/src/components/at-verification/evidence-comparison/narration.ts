@@ -86,6 +86,10 @@ export const narration: NarrationScript = {
       },
       {
         text: '처음 질문에 답하면, 표현의 차이일 수 있습니다. 이 페이지는 여기까지예요.',
+        pause: 'short',
+      },
+      {
+        text: '다음은 검사입니다. 모두 통과했는데 제보가 오면 어느 검사가 틀렸을까요?',
         pause: 'section',
       },
     ],

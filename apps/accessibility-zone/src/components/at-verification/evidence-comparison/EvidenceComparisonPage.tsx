@@ -2,6 +2,8 @@ import type { Locale } from '@it-tech-blog/preferences';
 import { DocLayout, type DocReference } from '@it-tech-blog/ui';
 import { ReferencesSection, SummarySection } from '@it-tech-blog/ui';
 
+import { NextPage } from '@/components/shared/PageLink';
+
 import { SOURCES } from '../shared/sources';
 
 import { AxesSection } from './sections/AxesSection';
@@ -29,7 +31,6 @@ const points = {
 
 const references: DocReference[] = [SOURCES.involvingUsers];
 
-/** 18장의 마지막 페이지라 다음 페이지 링크가 없다. */
 export const EvidenceComparisonPage = ({ locale }: { locale: Locale }) => {
   const toc = getToc(locale);
 
@@ -41,6 +42,7 @@ export const EvidenceComparisonPage = ({ locale }: { locale: Locale }) => {
       <TaskSection locale={locale} />
       <SummarySection item={toc.summary} points={points[locale]} />
       <ReferencesSection item={toc.references} locale={locale} references={references} />
+      <NextPage locale={locale} id="detection-coverage" />
     </DocLayout>
   );
 };

@@ -254,6 +254,27 @@ export const navData: Record<'ko' | 'en', NavGroup[]> = {
         { id: 'evidence-comparison', label: '18.6 차이 기록과 결함 보고', type: 'link' },
       ],
     },
+    {
+      title: '검사 결합',
+      items: [
+        { id: 'detection-coverage', label: '19.1 검사 방법별 탐지 범위', type: 'link' },
+        { id: 'axe-playwright-checks', label: '19.2 axe와 Playwright 검사', type: 'link' },
+        { id: 'behavior-tests', label: '19.3 행동으로 검증하기', type: 'link' },
+        { id: 'storybook-checks', label: '19.4 Storybook의 변형과 조합', type: 'link' },
+        { id: 'manual-checks', label: '19.5 수동 검사 점검표', type: 'link' },
+        { id: 'evidence-management', label: '19.6 판정과 회귀 근거', type: 'link' },
+      ],
+    },
+    {
+      title: '디자인 시스템',
+      items: [
+        { id: 'accessibility-contracts', label: '20.1 접근성 계약 정의', type: 'link' },
+        { id: 'accessible-tokens', label: '20.2 접근성 토큰 설계', type: 'link' },
+        { id: 'component-api-defaults', label: '20.3 컴포넌트 API와 기본값', type: 'link' },
+        { id: 'external-components', label: '20.4 외부 컴포넌트 평가', type: 'link' },
+        { id: 'ownership-and-regression', label: '20.5 책임과 변경 회귀', type: 'link' },
+      ],
+    },
   ],
   en: [
     {
@@ -523,6 +544,39 @@ export const navData: Record<'ko' | 'en', NavGroup[]> = {
         {
           id: 'evidence-comparison',
           label: '18.6 Recording differences and reports',
+          type: 'link',
+        },
+      ],
+    },
+    {
+      title: 'Combining Checks',
+      items: [
+        { id: 'detection-coverage', label: '19.1 What each check detects', type: 'link' },
+        { id: 'axe-playwright-checks', label: '19.2 axe and Playwright checks', type: 'link' },
+        { id: 'behavior-tests', label: '19.3 Verifying through behavior', type: 'link' },
+        {
+          id: 'storybook-checks',
+          label: '19.4 Variants and combinations in Storybook',
+          type: 'link',
+        },
+        { id: 'manual-checks', label: '19.5 Manual checklist', type: 'link' },
+        { id: 'evidence-management', label: '19.6 Outcomes and regression evidence', type: 'link' },
+      ],
+    },
+    {
+      title: 'Design Systems',
+      items: [
+        {
+          id: 'accessibility-contracts',
+          label: '20.1 Defining accessibility contracts',
+          type: 'link',
+        },
+        { id: 'accessible-tokens', label: '20.2 Designing accessible tokens', type: 'link' },
+        { id: 'component-api-defaults', label: '20.3 Component APIs and defaults', type: 'link' },
+        { id: 'external-components', label: '20.4 Evaluating external components', type: 'link' },
+        {
+          id: 'ownership-and-regression',
+          label: '20.5 Ownership and change regression',
           type: 'link',
         },
       ],
