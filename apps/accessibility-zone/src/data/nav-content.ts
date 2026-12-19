@@ -226,6 +226,34 @@ export const navData: Record<'ko' | 'en', NavGroup[]> = {
         { id: 'optimistic-recovery', label: '16.8 낙관적 갱신과 실패 복구', type: 'link' },
       ],
     },
+    {
+      title: '플랫폼 경계와 외부 콘텐츠',
+      items: [
+        {
+          id: 'shadow-dom-boundaries',
+          label: '17.1 Shadow DOM의 이름 · 포커스 경계',
+          type: 'link',
+        },
+        { id: 'embedded-frames', label: '17.2 iframe · 임베드의 책임 범위', type: 'link' },
+        { id: 'editor-and-user-content', label: '17.3 편집기와 사용자 생성 콘텐츠', type: 'link' },
+        { id: 'css-semantics', label: '17.4 CSS 표현 변경과 의미', type: 'link' },
+      ],
+    },
+    {
+      title: '실제 보조기술 검증',
+      items: [
+        { id: 'support-matrix', label: '18.1 지원 조합과 판정 기준', type: 'link' },
+        { id: 'nvda-windows', label: '18.2 NVDA와 Windows 브라우저', type: 'link' },
+        { id: 'voiceover-macos', label: '18.3 VoiceOver와 macOS Safari', type: 'link' },
+        {
+          id: 'mobile-screen-readers',
+          label: '18.4 iOS VoiceOver와 Android TalkBack',
+          type: 'link',
+        },
+        { id: 'additional-environments', label: '18.5 추가 환경의 검증 계획', type: 'link' },
+        { id: 'evidence-comparison', label: '18.6 차이 기록과 결함 보고', type: 'link' },
+      ],
+    },
   ],
   en: [
     {
@@ -465,6 +493,38 @@ export const navData: Record<'ko' | 'en', NavGroup[]> = {
         { id: 'router-defaults', label: '16.6 Next.js router defaults', type: 'link' },
         { id: 'streaming-states', label: '16.7 Hydration and streaming states', type: 'link' },
         { id: 'optimistic-recovery', label: '16.8 Optimistic updates and recovery', type: 'link' },
+      ],
+    },
+    {
+      title: 'Platform Boundaries and External Content',
+      items: [
+        { id: 'shadow-dom-boundaries', label: '17.1 Shadow DOM names and focus', type: 'link' },
+        { id: 'embedded-frames', label: '17.2 iframes, embeds, and responsibility', type: 'link' },
+        { id: 'editor-and-user-content', label: '17.3 Editors and user content', type: 'link' },
+        { id: 'css-semantics', label: '17.4 CSS presentation and meaning', type: 'link' },
+      ],
+    },
+    {
+      title: 'Verifying with Real Assistive Technology',
+      items: [
+        { id: 'support-matrix', label: '18.1 Support combinations and criteria', type: 'link' },
+        { id: 'nvda-windows', label: '18.2 NVDA and Windows browsers', type: 'link' },
+        { id: 'voiceover-macos', label: '18.3 VoiceOver and macOS Safari', type: 'link' },
+        {
+          id: 'mobile-screen-readers',
+          label: '18.4 iOS VoiceOver and Android TalkBack',
+          type: 'link',
+        },
+        {
+          id: 'additional-environments',
+          label: '18.5 Planning additional environments',
+          type: 'link',
+        },
+        {
+          id: 'evidence-comparison',
+          label: '18.6 Recording differences and reports',
+          type: 'link',
+        },
       ],
     },
   ],

@@ -2,6 +2,8 @@ import type { Locale } from '@it-tech-blog/preferences';
 import { DocLayout, type DocReference } from '@it-tech-blog/ui';
 import { ReferencesSection, SummarySection } from '@it-tech-blog/ui';
 
+import { NextPage } from '@/components/shared/PageLink';
+
 import { SOURCES } from '../shared/sources';
 
 import { FocusSection } from './sections/FocusSection';
@@ -46,6 +48,7 @@ export const OptimisticRecoveryPage = ({ locale }: { locale: Locale }) => {
       <FocusSection locale={locale} />
       <SummarySection item={toc.summary} points={points[locale]} />
       <ReferencesSection item={toc.references} locale={locale} references={references} />
+      <NextPage locale={locale} id="shadow-dom-boundaries" />
     </DocLayout>
   );
 };

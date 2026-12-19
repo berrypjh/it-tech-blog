@@ -105,7 +105,11 @@ export const narration: NarrationScript = {
         pause: 'short',
       },
       {
-        text: '처음 질문에 답하면, 확정값으로 돌아갑니다. 16장은 여기까지예요.',
+        text: '처음 질문에 답하면, 확정값으로 돌아갑니다. 이 페이지는 여기까지예요.',
+        pause: 'short',
+      },
+      {
+        text: '다음은 Shadow DOM입니다. 바깥의 label이 안쪽 입력에 닿을까요?',
         pause: 'section',
       },
     ],
