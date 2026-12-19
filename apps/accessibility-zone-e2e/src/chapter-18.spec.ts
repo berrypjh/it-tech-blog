@@ -3,7 +3,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { tabKey } from './keys';
 
 /**
- * 18장 여섯 페이지(18.1~18.6) 검사. 18.6이 문서의 종점이다.
+ * 18장 여섯 페이지(18.1~18.6) 검사. 18.6의 다음 페이지는 19.1이다.
  * 18.1~18.5는 실습 없이 표와 절차로 이루어져 있어 링크의 목적지와 과업의 시작 요소, 구조를 보고,
  * 18.6은 기록 양식의 동작을 본다. 양식 검사가 견주는 글은 학습 화면의 문구뿐이다.
  * 기대값은 화면 코드에서 가져오지 않고 이 파일에 따로 적는다.
@@ -79,6 +79,19 @@ const pages: Entry[] = [
     },
   },
 ];
+
+/** 18.6의 다음 페이지. 18장 목록에는 넣지 않는다. */
+const after = {
+  id: 'detection-coverage',
+  ko: {
+    label: '19.1 검사 방법별 탐지 범위',
+    h1: 'Lint · DOM 검사 · 브라우저 검사 · 사용자 평가의 탐지 범위',
+  },
+  en: {
+    label: '19.1 What each check detects',
+    h1: 'What lint, DOM checks, browser checks, and user evaluation can detect',
+  },
+};
 
 const url = (id: string) => `/accessibility/${id}`;
 const nextNav = { ko: '다음 페이지', en: 'Next page' };
@@ -161,7 +174,7 @@ const hrefOf = (task: Task) => `${url(task.path)}#${task.hash}`;
 const linkTo = (page: Page, href: string) => main(page).locator(`a[href="${href}"]`).first();
 
 for (const locale of ['ko', 'en'] as const) {
-  test(`${locale}: 18.1 to 18.6 next links have the right name, href, and destination, and 18.6 is the end point`, async ({
+  test(`${locale}: 18.1 to 18.6 next links have the right name, href, and destination, and 18.6 leads to 19.1`, async ({
     page,
   }) => {
     test.slow();
@@ -177,7 +190,12 @@ for (const locale of ['ko', 'en'] as const) {
       await expect(page).toHaveURL(new RegExp(`${url(target.id)}$`));
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(target[locale].h1);
     }
-    await expect(page.getByRole('navigation', { name: nextNav[locale] })).toHaveCount(0);
+    const next = page.getByRole('navigation', { name: nextNav[locale] }).getByRole('link');
+    await expect(next).toHaveAccessibleName(escaped(after[locale].label));
+    await expect(next).toHaveAttribute('href', url(after.id));
+    await next.click();
+    await expect(page).toHaveURL(new RegExp(`${url(after.id)}$`));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(after[locale].h1);
   });
 
   test(`${locale}: the menu lists six chapter 18 pages and four chapter 17 pages, and each title is unique and matches`, async ({
