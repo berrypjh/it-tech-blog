@@ -168,6 +168,37 @@ export const navData: Record<'ko' | 'en', NavGroup[]> = {
         { id: 'carousel-pattern', label: '12.9 Carousel의 탐색과 정지', type: 'link' },
       ],
     },
+    {
+      title: 'Dialog · Popover · Tooltip',
+      items: [
+        { id: 'choosing-overlays', label: '13.1 Dialog · Popover · Tooltip 고르기', type: 'link' },
+        {
+          id: 'dialog-responsibilities',
+          label: '13.2 네이티브 · 사용자 정의 Dialog',
+          type: 'link',
+        },
+        { id: 'modal-dialog', label: '13.3 모달의 초점 · 닫기 · 복귀', type: 'link' },
+        { id: 'tooltip-and-popover', label: '13.4 Tooltip과 Popover', type: 'link' },
+        { id: 'focus-return-paths', label: '13.5 중첩 · 삭제 · 지연 뒤 복귀', type: 'link' },
+      ],
+    },
+    {
+      title: '복합 선택 · 데이터 탐색',
+      items: [
+        {
+          id: 'choosing-list-inputs',
+          label: '14.1 Select · Listbox · Combobox 고르기',
+          type: 'link',
+        },
+        { id: 'listbox-selection', label: '14.2 Listbox의 선택과 초점', type: 'link' },
+        { id: 'combobox-autocomplete', label: '14.3 Combobox와 Autocomplete', type: 'link' },
+        { id: 'table-grid-treegrid', label: '14.4 Table · Grid · Treegrid 고르기', type: 'link' },
+        { id: 'grid-interaction', label: '14.5 Grid의 이동 · 편집 · 정렬', type: 'link' },
+        { id: 'tree-and-treegrid', label: '14.6 Tree와 Treegrid', type: 'link' },
+        { id: 'date-picker', label: '14.7 Date Picker', type: 'link' },
+        { id: 'virtualized-lists', label: '14.8 가상화 · 무한 스크롤 · Feed', type: 'link' },
+      ],
+    },
   ],
   en: [
     {
@@ -345,6 +376,37 @@ export const navData: Record<'ko' | 'en', NavGroup[]> = {
         { id: 'spinbutton-input', label: '12.7 Spinbutton input and steps', type: 'link' },
         { id: 'window-splitter', label: '12.8 Resizing split panes', type: 'link' },
         { id: 'carousel-pattern', label: '12.9 Carousel navigation and pausing', type: 'link' },
+      ],
+    },
+    {
+      title: 'Dialogs, Popovers, and Tooltips',
+      items: [
+        { id: 'choosing-overlays', label: '13.1 Choosing dialog, popover, tooltip', type: 'link' },
+        { id: 'dialog-responsibilities', label: '13.2 Native and custom dialogs', type: 'link' },
+        { id: 'modal-dialog', label: '13.3 Modal focus, closing, return', type: 'link' },
+        { id: 'tooltip-and-popover', label: '13.4 Tooltips and popovers', type: 'link' },
+        { id: 'focus-return-paths', label: '13.5 Return after nesting and removal', type: 'link' },
+      ],
+    },
+    {
+      title: 'Composite Selection and Data Navigation',
+      items: [
+        {
+          id: 'choosing-list-inputs',
+          label: '14.1 Choosing select, listbox, combobox',
+          type: 'link',
+        },
+        { id: 'listbox-selection', label: '14.2 Listbox selection and focus', type: 'link' },
+        { id: 'combobox-autocomplete', label: '14.3 Combobox and autocomplete', type: 'link' },
+        { id: 'table-grid-treegrid', label: '14.4 Choosing table, grid, treegrid', type: 'link' },
+        { id: 'grid-interaction', label: '14.5 Grid movement, editing, sorting', type: 'link' },
+        { id: 'tree-and-treegrid', label: '14.6 Tree and treegrid', type: 'link' },
+        { id: 'date-picker', label: '14.7 Date picker', type: 'link' },
+        {
+          id: 'virtualized-lists',
+          label: '14.8 Virtualization, infinite scroll, feed',
+          type: 'link',
+        },
       ],
     },
   ],

@@ -3,6 +3,7 @@ import { DocLayout, type DocReference } from '@it-tech-blog/ui';
 import { ReferencesSection, same, SummarySection } from '@it-tech-blog/ui';
 
 import { apg, aria12 } from '@/components/shared/aria';
+import { NextPage } from '@/components/shared/PageLink';
 import { wcag22 } from '@/components/shared/wcag';
 
 import { PageHeader } from './sections/PageHeader';
@@ -63,6 +64,7 @@ export const CarouselPatternPage = ({ locale }: { locale: Locale }) => {
       <TaskSection locale={locale} />
       <SummarySection item={toc.summary} points={points[locale]} />
       <ReferencesSection item={toc.references} locale={locale} references={references} />
+      <NextPage locale={locale} id="choosing-overlays" />
     </DocLayout>
   );
 };
