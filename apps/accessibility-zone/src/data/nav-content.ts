@@ -303,6 +303,15 @@ export const navData: Record<'ko' | 'en', NavGroup[]> = {
         },
       ],
     },
+    {
+      title: '종합 과제',
+      items: [
+        { id: 'registration-brief', label: '23.1 범위와 재현 계획', type: 'link' },
+        { id: 'registration-repair', label: '23.2 직접 수정과 대안', type: 'link' },
+        { id: 'registration-evidence', label: '23.3 검증과 한계', type: 'link' },
+        { id: 'registration-change', label: '23.4 계약 · 회귀 · 새 변경', type: 'link' },
+      ],
+    },
   ],
   en: [
     {
@@ -645,6 +654,19 @@ export const navData: Record<'ko' | 'en', NavGroup[]> = {
         {
           id: 'feedback-and-change-management',
           label: '22.4 Report history and change management',
+          type: 'link',
+        },
+      ],
+    },
+    {
+      title: 'Capstone',
+      items: [
+        { id: 'registration-brief', label: '23.1 Scope and reproduction plan', type: 'link' },
+        { id: 'registration-repair', label: '23.2 Fixing and alternatives', type: 'link' },
+        { id: 'registration-evidence', label: '23.3 Verification and limits', type: 'link' },
+        {
+          id: 'registration-change',
+          label: '23.4 Contract, regression, and a new change',
           type: 'link',
         },
       ],

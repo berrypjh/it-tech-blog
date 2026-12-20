@@ -107,6 +107,10 @@ export const narration: NarrationScript = {
       },
       {
         text: '처음 질문에 답하면, 종료 근거와 재개 조건까지 적습니다. 이 페이지는 여기까지예요.',
+        pause: 'short',
+      },
+      {
+        text: '다음은 새 과제입니다. 원인을 모르는 제보는 무엇부터 적을까요?',
         pause: 'section',
       },
     ],
