@@ -1,17 +1,15 @@
 ---
 paths:
   - 'apps/accessibility-zone/**'
-  - 'apps/llm-system-zone/**'
 ---
 
-# 문서형 존 (`apps/accessibility-zone` · `apps/llm-system-zone`)
+# 문서형 존 (`apps/accessibility-zone`)
 
-사이드바 + 본문 + 목차로 된 학습 존. 두 존은 구조가 같고 브랜드 · 테마 · 콘텐츠만 다르다. 포트 · basePath는 루트 `AGENTS.md`의 Multi-Zones에 있다.
+사이드바 + 본문 + 목차로 된 학습 존. 포트 · basePath는 루트 `AGENTS.md`의 Multi-Zones에 있다.
 
-| 존                   | 이름       | react-ui 테마 짝 |
-| -------------------- | ---------- | ---------------- |
-| `accessibility-zone` | A11y Lab   | frost · midnight |
-| `llm-system-zone`    | LLM System | ivory · charcoal |
+| 존                   | 이름     | react-ui 테마 짝 |
+| -------------------- | -------- | ---------------- |
+| `accessibility-zone` | A11y Lab | frost · midnight |
 
 ## 구조
 
@@ -48,4 +46,4 @@ pnpm nx lint @it-tech-blog/<존>
 pnpm nx e2e @it-tech-blog/<존>-e2e
 ```
 
-존에는 typecheck target이 없다. `llm-system-zone`의 `test`는 Node 내장 러너(`node --test`)로 `src/**/*.spec.mjs`를 돌린다. 포트 없이 순수 로직만 검사하므로, 계산 · 판정 모듈은 Node가 타입을 지울 수 있는 TypeScript로 두고 화면 컴포넌트와 분리한다. 다른 모듈은 `import type`(경로에 `.ts` 확장자)으로만 가져온다. `packages/ui`를 고쳤으면 `pnpm nx typecheck @it-tech-blog/ui`도 돌린다. `e2e` · `build`는 AI 세션에서 실행할 수 없다(`.claude/harness.profile.md`).
+존에는 typecheck target이 없다. `packages/ui`를 고쳤으면 `pnpm nx typecheck @it-tech-blog/ui`도 돌린다. `e2e` · `build`는 AI 세션에서 실행할 수 없다(`.claude/harness.profile.md`).

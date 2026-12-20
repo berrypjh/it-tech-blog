@@ -13,7 +13,6 @@ Nx monorepo. package manager는 **pnpm**이고, target이 있으면 Nx target으
 | `@it-tech-blog/main-web`             | `apps/main-web`             | Next.js          | 호스트 앱 · 랜딩. 각 존으로 rewrite                                             |
 | `@it-tech-blog/accessibility-zone`   | `apps/accessibility-zone`   | Next.js          | 웹 접근성 존 (`/accessibility`)                                                 |
 | `@it-tech-blog/react-deep-dive-zone` | `apps/react-deep-dive-zone` | Next.js          | React 내부 동작 존 (`/react`)                                                   |
-| `@it-tech-blog/llm-system-zone`      | `apps/llm-system-zone`      | Next.js          | LLM 시스템 존 (`/llm`)                                                          |
 | `@it-tech-blog/storybook`            | `apps/storybook`            | Storybook · Vite | `packages/ui` 스토리 · axe 검사                                                 |
 | `@it-tech-blog/*-e2e`                | `apps/*-e2e`                | Playwright       | 각 앱의 E2E                                                                     |
 | `@it-tech-blog/ui`                   | `packages/ui`               | React            | 존 공용 셸 · 문서 컴포넌트 · 페이지 · 에러 · 아이콘 · 테마 브리지 · 존 전환 CSS |
@@ -48,7 +47,6 @@ Nx 프로젝트가 아닌 곳도 있다.
 | `main-web`             | 3000 | `/`                      | —                              |
 | `accessibility-zone`   | 4001 | `/accessibility`         | `ACCESSIBILITY_DOMAIN`         |
 | `react-deep-dive-zone` | 4002 | `/react`                 | `REACT_DEEP_DIVE_DOMAIN`       |
-| `llm-system-zone`      | 4003 | `/llm`                   | `LLM_SYSTEM_DOMAIN`            |
 | (Private) 컴퓨터 구조  | 4004 | `/computer-architecture` | `COMPUTER_ARCHITECTURE_DOMAIN` |
 
 - **`ENABLED_ZONES`** — 비어 있으면(개발) 모든 존, 값이 있으면(`react,accessibility`) 그 존만 rewrite하고 랜딩에도 그 존의 토픽만 보인다

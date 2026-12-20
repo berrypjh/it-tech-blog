@@ -234,35 +234,6 @@ importers:
 
   apps/accessibility-zone-e2e: {}
 
-  apps/llm-system-zone:
-    dependencies:
-      '@berrypjh/react-ui':
-        specifier: ^1.2.0
-        version: 1.2.0(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
-      '@it-tech-blog/preferences':
-        specifier: workspace:*
-        version: link:../../packages/preferences
-      '@it-tech-blog/ui':
-        specifier: workspace:*
-        version: link:../../packages/ui
-      '@it-tech-blog/utils':
-        specifier: workspace:*
-        version: link:../../packages/utils
-      lucide-react:
-        specifier: ^1.16.0
-        version: 1.16.0(react@19.2.5)
-      next:
-        specifier: ~16.1.6
-        version: 16.1.7(@babel/core@7.29.0(supports-color@8.1.1))(@playwright/test@1.59.1)(babel-plugin-macros@3.1.0)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(sass@1.99.0)
-      react:
-        specifier: ^19.0.0
-        version: 19.2.5
-      react-dom:
-        specifier: ^19.0.0
-        version: 19.2.5(react@19.2.5)
-
-  apps/llm-system-zone-e2e: {}
-
   apps/main-web:
     dependencies:
       '@berrypjh/react-ui':
