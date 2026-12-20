@@ -4,7 +4,7 @@ import { getAxeResults, injectAxe } from 'axe-playwright';
 import { tabKey } from './keys';
 
 /**
- * 22장 네 페이지(22.1~22.4) 검사. 23장이 아직 없어 22.4가 종점이다.
+ * 22장 네 페이지(22.1~22.4) 검사. 22.4는 23.1로 이어진다.
  * 기대값은 화면 코드에서 가져오지 않고 이 파일에 따로 적는다.
  * 이 검사는 DOM의 글자 · 링크 · 펼침 상태만 본다. 예시 정책이 적절한지는 사람이 따로 검토한다.
  */
@@ -60,6 +60,19 @@ const pages: Entry[] = [
     },
   },
 ];
+
+/** 22.4 다음 페이지. 23장의 나머지는 chapter-23.spec.ts가 본다. */
+const after = {
+  id: 'registration-brief',
+  ko: {
+    label: '23.1 범위와 재현 계획',
+    h1: '예약 · 신청 서비스의 접근성 범위와 결함 재현 계획 세우기',
+  },
+  en: {
+    label: '23.1 Scope and reproduction plan',
+    h1: 'Setting the accessibility scope and a defect reproduction plan for a booking and registration service',
+  },
+};
 
 const url = (id: string) => `/accessibility/${id}`;
 const nextNav = { ko: '다음 페이지', en: 'Next page' };
@@ -130,13 +143,14 @@ const expectNoForms = (page: Page) =>
   ).toHaveCount(0);
 
 for (const locale of ['ko', 'en'] as const) {
-  test(`${locale}: 22.1 to 22.4 next links have the right name, href, and destination, and 22.4 is the end point`, async ({
+  test(`${locale}: 22.1 to 22.4 next links have the right name, href, and destination, and 22.4 goes on to 23.1`, async ({
     page,
   }) => {
     test.slow();
     await useLocale(page, locale);
-    for (const [i, entry] of pages.slice(0, -1).entries()) {
-      const target = pages[i + 1];
+    const chain = [...pages, after];
+    for (const [i, entry] of pages.entries()) {
+      const target = chain[i + 1];
       await page.goto(url(entry.id));
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(entry[locale].h1);
       const next = page.getByRole('navigation', { name: nextNav[locale] }).getByRole('link');
@@ -146,11 +160,9 @@ for (const locale of ['ko', 'en'] as const) {
       await expect(page).toHaveURL(new RegExp(`${url(target.id)}$`));
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(target[locale].h1);
     }
-    // 23장은 공개하지 않는다. 22.4에서 링크가 끝난다.
-    await expect(page.getByRole('navigation', { name: nextNav[locale] })).toHaveCount(0);
   });
 
-  test(`${locale}: the menu lists four chapter 22 pages and no chapter 23, and each title, eyebrow, and listen button matches`, async ({
+  test(`${locale}: the menu lists four chapter 22 pages and the 23.1 link, and each title, eyebrow, and listen button matches`, async ({
     page,
   }) => {
     test.slow();
@@ -171,7 +183,9 @@ for (const locale of ['ko', 'en'] as const) {
       ).toBeVisible();
       const nav = page.getByRole('navigation', { name: menu[locale] });
       await expect(nav.getByRole('link', { name: /^22\./ })).toHaveCount(pages.length);
-      await expect(nav.getByRole('link', { name: /^23\./ })).toHaveCount(0);
+      await expect(
+        nav.getByRole('link', { name: after[locale].label, exact: true }),
+      ).toHaveAttribute('href', url(after.id));
       await expect(
         nav.getByRole('link', { name: entry[locale].label, exact: true }),
       ).toHaveAttribute('aria-current', 'page');
