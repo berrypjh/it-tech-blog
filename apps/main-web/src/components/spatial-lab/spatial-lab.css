@@ -111,10 +111,6 @@
   transition: opacity 300ms ease;
 }
 
-.art-particle {
-  display: none;
-}
-
 .lab-module[data-active] .art-signal {
   opacity: 1;
 }
@@ -535,10 +531,6 @@ a.lab-module-body:focus-visible {
 
   .lab-ring--outer {
     display: block;
-  }
-
-  .art-particle {
-    display: inline;
   }
 }
 

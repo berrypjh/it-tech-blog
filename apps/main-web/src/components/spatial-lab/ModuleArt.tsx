@@ -67,19 +67,6 @@ const NetworkArt = () => (
   </g>
 );
 
-const LlmArt = () => (
-  <g>
-    <polygon className="m-glass" points="60,12 38,44 56,52" />
-    <polygon className="m-glass m-glass--lit" points="60,12 56,52 82,42" />
-    <polygon className="m-side" points="38,44 56,52 60,80" />
-    <polygon className="m-side m-side--lit" points="56,52 82,42 60,80" />
-    <circle className="m-core" cx="58" cy="44" r="3" />
-    <circle className="m-core art-particle" cx="28" cy="26" r="1.2" />
-    <circle className="m-core art-particle" cx="92" cy="24" r="1" />
-    <circle className="m-core art-particle" cx="90" cy="60" r="1.2" />
-  </g>
-);
-
 const ComputerArchitectureArt = () => (
   <g>
     <IsoBox cx={60} cy={52} half={30} height={10} />
@@ -164,7 +151,6 @@ const ART: Record<TopicId, () => React.JSX.Element> = {
   react: ReactArt,
   accessibility: AccessibilityArt,
   network: NetworkArt,
-  llm: LlmArt,
   'computer-architecture': ComputerArchitectureArt,
   bundler: BundlerArt,
   devtools: DevtoolsArt,

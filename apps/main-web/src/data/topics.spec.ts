@@ -33,7 +33,7 @@ describe('getVisibleTopics', () => {
   });
 
   it('keeps public zone filtering unchanged by the private zone', () => {
-    expect(ids(['react', 'accessibility', 'llm'], true)).toEqual(['react', 'accessibility', 'llm']);
+    expect(ids(['react', 'accessibility'], true)).toEqual(['react', 'accessibility']);
   });
 
   it('defaults to hidden when the build flag is absent', () => {

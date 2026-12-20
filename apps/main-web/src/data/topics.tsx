@@ -7,7 +7,6 @@ import {
   DesignPatternIcon,
   DevtoolsIcon,
   LighthouseIcon,
-  LlmIcon,
   NetworkIcon,
   ShieldIcon,
   SmartphoneIcon,
@@ -19,7 +18,6 @@ export type TopicId =
   | 'accessibility'
   | 'security'
   | 'react'
-  | 'llm'
   | 'computer-architecture'
   | 'network'
   | 'design-patterns'
@@ -67,18 +65,6 @@ export const TOPICS: Topic[] = [
     description: {
       ko: '모두가 쓸 수 있는 인터페이스를 설계하고 검증합니다.',
       en: 'Design and verify interfaces everyone can use.',
-    },
-  },
-  {
-    id: 'llm',
-    status: 'active',
-    zone: 'llm',
-    href: '/llm',
-    icon: <LlmIcon />,
-    label: { ko: 'LLM 시스템', en: 'LLM Systems' },
-    description: {
-      ko: '모델에서 시스템까지, LLM 소프트웨어의 구조와 검증, 운영을 따라갑니다.',
-      en: 'From model to system: structure, verification and operation of LLM software.',
     },
   },
   {
