@@ -1,7 +1,5 @@
 # it-tech-blog — 인터랙티브 기술 학습 블로그
 
-> `CLAUDE.md`가 `@AGENTS.md`로 이 파일을 불러온다. 에이전트 지침의 단일 출처는 이 파일이다. 지침은 `CLAUDE.md`가 아니라 `AGENTS.md`에 쓴다.
-
 복잡한 기술 개념을 예제와 실습형 콘텐츠로 풀어 보이는 블로그. 주제마다 독립된 Next.js 앱(존)을 두고, 호스트 앱 하나가 같은 origin으로 묶는다. 판단 기준은 **유지보수성 · 패키지 간 일관성 · 작고 검증 가능한 변경**이다.
 
 ## Repository Overview
@@ -13,6 +11,7 @@ Nx monorepo. package manager는 **pnpm**이고, target이 있으면 Nx target으
 | `@it-tech-blog/main-web`             | `apps/main-web`             | Next.js          | 호스트 앱 · 랜딩. 각 존으로 rewrite                                             |
 | `@it-tech-blog/accessibility-zone`   | `apps/accessibility-zone`   | Next.js          | 웹 접근성 존 (`/accessibility`)                                                 |
 | `@it-tech-blog/react-deep-dive-zone` | `apps/react-deep-dive-zone` | Next.js          | React 내부 동작 존 (`/react`)                                                   |
+| `@it-tech-blog/performance-zone`     | `apps/performance-zone`     | Next.js          | 웹 성능 존 (`/performance`)                                                     |
 | `@it-tech-blog/storybook`            | `apps/storybook`            | Storybook · Vite | `packages/ui` 스토리 · axe 검사                                                 |
 | `@it-tech-blog/*-e2e`                | `apps/*-e2e`                | Playwright       | 각 앱의 E2E                                                                     |
 | `@it-tech-blog/ui`                   | `packages/ui`               | React            | 존 공용 셸 · 문서 컴포넌트 · 페이지 · 에러 · 아이콘 · 테마 브리지 · 존 전환 CSS |
@@ -28,7 +27,7 @@ Nx 프로젝트가 아닌 곳도 있다.
 | `.claude/hooks/`           | Bash 실행 전 검사 hook(`guard-bash.mjs`) — 포트 바인딩 · secret 우회                                                       |
 | `@berrypjh/*`              | shared-stack이 GitHub Packages로 배포하는 공용 UI · 디자인 토큰 · lint · format · tsconfig · commitlint                    |
 
-**프로젝트별 지침은 `.claude/rules/<프로젝트>.md`에 있다.** Read로 파일을 열 때만 로드되고 Write · Bash로는 로드되지 않으니, 프로젝트를 고치기 전에 그 rule을 먼저 Read한다.
+**프로젝트별 지침은 `.claude/rules/<프로젝트>.md`에 있다.** 이 파일에는 모든 작업에 필요한 것만 두고, 한 프로젝트에만 해당하는 내용은 그 rule에 쓴다.
 
 ### 문서 자리
 
@@ -47,22 +46,14 @@ Nx 프로젝트가 아닌 곳도 있다.
 | `main-web`             | 3000 | `/`                      | —                              |
 | `accessibility-zone`   | 4001 | `/accessibility`         | `ACCESSIBILITY_DOMAIN`         |
 | `react-deep-dive-zone` | 4002 | `/react`                 | `REACT_DEEP_DIVE_DOMAIN`       |
+| `performance-zone`     | 4003 | `/performance`           | `PERFORMANCE_DOMAIN`           |
 | (Private) 컴퓨터 구조  | 4004 | `/computer-architecture` | `COMPUTER_ARCHITECTURE_DOMAIN` |
 
 - **`ENABLED_ZONES`** — 비어 있으면(개발) 모든 존, 값이 있으면(`react,accessibility`) 그 존만 rewrite하고 랜딩에도 그 존의 토픽만 보인다
 - **존 사이 이동은 페이지 전체 이동이다.** 존끼리 코드로 import하지 않는다
 - **존 전환 애니메이션은 `@it-tech-blog/ui/zone-transition.css` 한 곳이 정의한다.** 모든 앱의 루트 layout이 import한다. 새 존도 import만 하면 된다
 - 새 존을 더하면 함께 고친다 — `next.config.js` rewrite, `data/topics.tsx` 토픽 활성화, 루트 `package.json`의 `dev` · `build` · `start` · `preview`, 루트 `tsconfig.json` references, `main-web-e2e`의 존 목록 · webServer, 이 표
-
-#### 외부 Private 존 예외
-
-컴퓨터 구조 존은 이 저장소 밖(Private)에 있다. 위 목록 중 `next.config.js` · `topics.tsx` · `ModuleArt` · 토픽 아이콘(`packages/ui`) · `project.json` build inputs · `.env.example` · 이 표만 고친다.
-
-- **fail-closed다.** 유효한 `COMPUTER_ARCHITECTURE_DOMAIN`이 있고 `ENABLED_ZONES`가 비었거나 `computer-architecture`를 포함할 때만 켜진다. localhost 기본값이 없다. Public 존의 `ENABLED_ZONES` 의미는 그대로다
-- **꺼져 있으면 토픽을 숨긴다** (G3 작업 결정). 링크 없는 카드도 보이지 않는다
-- 도메인 검증과 활성 판정은 `apps/main-web/zone-env.mjs` 한 곳이다. 잘못된 값은 이 존만 끈다
-- **rewrite와 토픽 노출은 같은 판정 하나를 쓴다.** production rewrite는 build 때 고정되므로 `next.config.js`가 결과(boolean)만 `env.COMPUTER_ARCHITECTURE_ACTIVE`로 굽는다. origin은 클라이언트로 나가지 않는다
-- 루트 `package.json` 스크립트 · `tsconfig.json` references · `main-web-e2e` · CI에는 넣지 않는다. 양쪽 통합 e2e는 Private 저장소가 Public SHA를 읽어 돌린다
+- **Private 존(컴퓨터 구조)은 이 저장소 밖에 있고 연결 규칙이 다르다.** 규칙은 `.claude/rules/main-web.md`의 외부 Private 존
 
 ## Working Principles
 

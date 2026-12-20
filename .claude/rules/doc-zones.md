@@ -1,15 +1,17 @@
 ---
 paths:
   - 'apps/accessibility-zone/**'
+  - 'apps/performance-zone/**'
 ---
 
-# 문서형 존 (`apps/accessibility-zone`)
+# 문서형 존 (`apps/accessibility-zone` · `apps/performance-zone`)
 
-사이드바 + 본문 + 목차로 된 학습 존. 포트 · basePath는 루트 `AGENTS.md`의 Multi-Zones에 있다.
+사이드바 + 본문 + 목차로 된 학습 존. 두 존은 구조가 같고 브랜드 · 콘텐츠만 다르다. 포트 · basePath는 루트 `AGENTS.md`의 Multi-Zones에 있다.
 
 | 존                   | 이름     | react-ui 테마 짝 |
 | -------------------- | -------- | ---------------- |
 | `accessibility-zone` | A11y Lab | frost · midnight |
+| `performance-zone`   | Perf Lab | frost · midnight |
 
 ## 구조
 

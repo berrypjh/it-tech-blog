@@ -29,6 +29,12 @@
     },
     {
       "path": "./packages/ui"
+    },
+    {
+      "path": "./apps/performance-zone"
+    },
+    {
+      "path": "./apps/performance-zone-e2e"
     }
   ]
 }

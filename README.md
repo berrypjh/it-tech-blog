@@ -9,14 +9,16 @@
 | `main-web`             | 3000 | `/` (호스트)     |
 | `accessibility-zone`   | 4001 | `/accessibility` |
 | `react-deep-dive-zone` | 4002 | `/react`         |
+| `performance-zone`     | 4003 | `/performance`   |
 
-컴퓨터 구조 존(`/computer-architecture`, 로컬 4004)은 별도 Private 저장소에 있다. 그 저장소가 없어도 이 저장소만으로 dev · build가 된다. 연결 규칙은 `AGENTS.md`의 Multi-Zones.
+컴퓨터 구조 존(`/computer-architecture`, 로컬 4004)은 별도 Private 저장소에 있다. 그 저장소가 없어도 이 저장소만으로 dev · build가 된다. 연결 규칙은 `.claude/rules/main-web.md`의 외부 Private 존.
 
 ```
 apps/
 ├── main-web                 호스트 앱 · 랜딩
 ├── accessibility-zone       웹 접근성 존
 ├── react-deep-dive-zone     React 내부 동작 존
+├── performance-zone         웹 성능 존
 ├── storybook                packages/ui 스토리 · axe 검사
 └── *-e2e                    각 앱의 E2E (Playwright)
 packages/
@@ -39,6 +41,7 @@ pnpm dev                     # 모든 앱 — http://localhost:3000
 pnpm dev:main                # main-web만
 pnpm dev:a11y                # accessibility-zone만
 pnpm dev:react-deep-dive     # react-deep-dive-zone만
+pnpm dev:perf                # performance-zone만
 pnpm preview                 # 빌드 후 프로덕션 모드로 실행
 pnpm storybook               # Storybook
 ```
