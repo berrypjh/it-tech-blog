@@ -101,11 +101,6 @@
   fill: var(--lab-accent);
 }
 
-.art-beam {
-  fill: var(--lab-accent);
-  opacity: 0.14;
-}
-
 .art-signal {
   opacity: 0;
   transition: opacity 300ms ease;
@@ -124,7 +119,7 @@
   stroke: var(--lab-line);
 }
 
-.lab-module[data-status='planned'] :is(.m-core, .art-beam) {
+.lab-module[data-status='planned'] .m-core {
   fill: var(--lab-line);
 }
 

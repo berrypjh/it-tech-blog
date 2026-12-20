@@ -22,6 +22,7 @@ const nextConfig = {
   async rewrites() {
     const ACCESSIBILITY = process.env.ACCESSIBILITY_DOMAIN ?? 'http://localhost:4001';
     const REACT_DEEP_DIVE = process.env.REACT_DEEP_DIVE_DOMAIN ?? 'http://localhost:4002';
+    const PERFORMANCE = process.env.PERFORMANCE_DOMAIN ?? 'http://localhost:4003';
 
     const rules = [];
 
@@ -43,6 +44,17 @@ const nextConfig = {
         {
           source: '/react-static/:path*',
           destination: `${REACT_DEEP_DIVE}/react-static/:path*`,
+        },
+      );
+    }
+
+    if (isZoneEnabled('performance')) {
+      rules.push(
+        { source: '/performance', destination: `${PERFORMANCE}/performance` },
+        { source: '/performance/:path*', destination: `${PERFORMANCE}/performance/:path*` },
+        {
+          source: '/performance-static/:path*',
+          destination: `${PERFORMANCE}/performance-static/:path*`,
         },
       );
     }

@@ -1,12 +1,10 @@
 import {
   AccessibilityIcon,
   AtomIcon,
-  BundlerIcon,
   CpuIcon,
   DataStructureIcon,
   DesignPatternIcon,
-  DevtoolsIcon,
-  LighthouseIcon,
+  GaugeIcon,
   NetworkIcon,
   ShieldIcon,
   SmartphoneIcon,
@@ -18,13 +16,11 @@ export type TopicId =
   | 'accessibility'
   | 'security'
   | 'react'
+  | 'performance'
   | 'computer-architecture'
   | 'network'
   | 'design-patterns'
-  | 'bundler'
   | 'react-native'
-  | 'devtools'
-  | 'lighthouse'
   | 'data-structures';
 
 type TopicBase = {
@@ -68,6 +64,18 @@ export const TOPICS: Topic[] = [
     },
   },
   {
+    id: 'performance',
+    status: 'active',
+    zone: 'performance',
+    href: '/performance',
+    icon: <GaugeIcon />,
+    label: { ko: '웹 성능', en: 'Web Performance' },
+    description: {
+      ko: '로딩, 반응, 안정성을 직접 재고 개선합니다.',
+      en: 'Measure and improve loading, responsiveness and stability.',
+    },
+  },
+  {
     id: 'computer-architecture',
     status: 'active',
     zone: 'computer-architecture',
@@ -90,26 +98,6 @@ export const TOPICS: Topic[] = [
     },
   },
   {
-    id: 'devtools',
-    status: 'planned',
-    icon: <DevtoolsIcon />,
-    label: { ko: '개발자도구', en: 'Devtools' },
-    description: {
-      ko: '브라우저 개발자도구로 런타임을 관찰합니다.',
-      en: 'Observe the runtime with browser developer tools.',
-    },
-  },
-  {
-    id: 'bundler',
-    status: 'planned',
-    icon: <BundlerIcon />,
-    label: { ko: '번들러', en: 'Bundler' },
-    description: {
-      ko: '모듈 그래프가 하나의 번들로 압축되는 과정.',
-      en: 'How a module graph is compressed into a bundle.',
-    },
-  },
-  {
     id: 'react-native',
     status: 'planned',
     icon: <SmartphoneIcon />,
@@ -117,16 +105,6 @@ export const TOPICS: Topic[] = [
     description: {
       ko: '네이티브 브리지와 렌더러 구조를 들여다봅니다.',
       en: 'Look inside the native bridge and renderer.',
-    },
-  },
-  {
-    id: 'lighthouse',
-    status: 'planned',
-    icon: <LighthouseIcon />,
-    label: { ko: 'Lighthouse', en: 'Lighthouse' },
-    description: {
-      ko: '성능 지표가 어떻게 측정되는지 해부합니다.',
-      en: 'Dissect how performance metrics are measured.',
     },
   },
   {

@@ -55,6 +55,15 @@ const AccessibilityArt = () => (
   </g>
 );
 
+const PerformanceArt = () => (
+  <g>
+    <path className="m-line" d="M32 66a28 28 0 0 1 56 0" />
+    <path className="m-accent" d="M32 66a28 28 0 0 1 42-24" />
+    <line className="m-accent" x1="60" y1="66" x2="76" y2="46" />
+    <circle className="m-core" cx="60" cy="66" r="4" />
+  </g>
+);
+
 const NetworkArt = () => (
   <g>
     <path className="m-line" d="M38 40L80 32L62 62L38 40L44 72L62 62M80 32L84 66L62 62" />
@@ -74,35 +83,6 @@ const ComputerArchitectureArt = () => (
     <path className="m-line" d="M46 47L35 52M74 47L85 52M60 57V63" />
     <polyline className="m-accent" points="46,42 60,49 74,42" />
     <circle className="m-core" cx="60" cy="42" r="3" />
-  </g>
-);
-
-const BundlerArt = () => (
-  <g>
-    <IsoBox cx={60} cy={62} half={26} height={8} />
-    <IsoBox cx={60} cy={50} half={26} height={8} />
-    <IsoBox cx={60} cy={38} half={26} height={8} top="m-glass m-glass--lit" />
-    <polyline className="m-accent" points="34,38 60,51 86,38" />
-  </g>
-);
-
-const DevtoolsArt = () => (
-  <g>
-    <line className="m-line" x1="60" y1="64" x2="60" y2="82" />
-    <rect className="m-solid" x="32" y="20" width="56" height="44" rx="3" />
-    <rect className="m-glass" x="37" y="25" width="46" height="34" rx="1.5" />
-    <path className="m-accent" d="M52 36l-7 6 7 6M68 36l7 6-7 6" />
-    <path className="m-line" d="M62 35l-4 14" />
-  </g>
-);
-
-const LighthouseArt = () => (
-  <g>
-    <polygon className="art-beam" points="66,22 108,8 108,38" />
-    <polygon className="m-side" points="54,30 60,30 60,80 50,80" />
-    <polygon className="m-side m-side--lit" points="60,30 66,30 70,80 60,80" />
-    <polygon className="m-glass m-glass--lit" points="60,14 67,22 60,30 53,22" />
-    <line className="m-accent" x1="67" y1="22" x2="104" y2="14" />
   </g>
 );
 
@@ -150,11 +130,9 @@ const DataStructuresArt = () => (
 const ART: Record<TopicId, () => React.JSX.Element> = {
   react: ReactArt,
   accessibility: AccessibilityArt,
+  performance: PerformanceArt,
   network: NetworkArt,
   'computer-architecture': ComputerArchitectureArt,
-  bundler: BundlerArt,
-  devtools: DevtoolsArt,
-  lighthouse: LighthouseArt,
   security: SecurityArt,
   'react-native': ReactNativeArt,
   'design-patterns': DesignPatternsArt,
