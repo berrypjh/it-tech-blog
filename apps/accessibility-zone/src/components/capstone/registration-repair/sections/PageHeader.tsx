@@ -19,7 +19,7 @@ const content: Record<Locale, HeaderContent> = {
       </>
     ),
     readingTime: '읽는 시간 약 14분',
-    practices: 1,
+    practices: '브라우저 실습 1개',
     learnItems: [
       '시작 코드를 내 파일로 옮겨 고치기',
       '응답을 한 단계씩 전달해 같은 순서 다시 만들기',
@@ -42,7 +42,7 @@ const content: Record<Locale, HeaderContent> = {
       </>
     ),
     readingTime: 'About 14 min read',
-    practices: 1,
+    practices: '1 in-browser exercise',
     learnItems: [
       'Moving the starter code into your own file and fixing it',
       'Delivering responses one step at a time to recreate the same order',

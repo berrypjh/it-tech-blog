@@ -18,7 +18,7 @@ const content: Record<Locale, HeaderContent> = {
       </>
     ),
     readingTime: '읽는 시간 약 14분',
-    practices: 1,
+    practices: '브라우저 실습 1개',
     learnItems: [
       '신청 부품이 지켜야 할 것을 계약으로 적기',
       '회귀 검사가 결함을 잡는지 네 단계로 입증하기',
@@ -41,7 +41,7 @@ const content: Record<Locale, HeaderContent> = {
       </>
     ),
     readingTime: 'About 14 min read',
-    practices: 1,
+    practices: '1 in-browser exercise',
     learnItems: [
       'Writing what the registration component must keep as a contract',
       'Proving in four steps that a regression check catches the defect',
